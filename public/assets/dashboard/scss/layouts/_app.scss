@@ -1,0 +1,44 @@
+body {
+    height: 100vh;
+    background: url('https://mnab.info/uploads/banner/1751523012_68661ec4dd751.jpg');
+    background-size: 100% 100%;
+    overflow-y: hidden;
+    backdrop-filter: blur(4px);
+}
+
+.checking_auth_div {
+    height: 100vh;
+    display: grid;
+    align-items: center;
+    justify-content: center;
+
+    h2 {
+        text-transform: capitalize;
+    }
+}
+
+#app {
+    // border: var(--border);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    // background: url('/assets/images/bg2.jpg');
+    background-size: cover;
+    padding: 10px;
+    overflow: hidden;
+    background-color: #000000b8;
+
+    .app_body {
+        flex: 1;
+        width: calc(100vw - 60px);
+        height: calc(100vh - 60px);
+        margin: 0 auto;
+        max-width: var(--container_width);
+        // border: 1px solid rgba(255, 255, 255, 0.199);
+        padding-bottom: 10px;
+        position: relative;
+        // overflow: hidden;
+    }
+
+    // .app_nav{}
+}
