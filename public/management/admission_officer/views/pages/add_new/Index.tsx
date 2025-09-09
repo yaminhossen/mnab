@@ -28,6 +28,8 @@ const Index: React.FC<Props> = (props: Props) => {
     const [totalSkill, setTotalSkill] = useState([1, 1]);
     const [error, setError] = useState<string>('');
     const [isParent, setIsParent] = useState('no');
+    const [isSame, setIsSame] = useState(0);
+    const [isDepartment, setIsDepartment] = useState('');
     const [formData, setFormData] = useState({
         password: '',
         confirm_password: '',
@@ -160,270 +162,23 @@ const Index: React.FC<Props> = (props: Props) => {
                     className="form_6002 mx-auto pt-3"
                 >
                     <div className="student_form">
-                        <div className="full_width">
-                            <div className="form_section_heading">
-                                <h2 className="">Basic Information</h2>
-                            </div>
-                            <div className="d-flex">
-                                <div className="form-group form-vertical">
-                                    <label>Name</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="text"
-                                            placeholder="name"
-                                            name="name"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Father Name</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="text"
-                                            placeholder="father name"
-                                            name="father_name"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>English Birth Date</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="date"
-                                            placeholder="english birth date"
-                                            name="english_birth_date"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Hizri Birth Date</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="date"
-                                            placeholder="hizri birth date"
-                                            name="hizri_birth_date"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Age</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="number"
-                                            placeholder="age"
-                                            name="age"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>
-                                        How much of Bangla can be read?
-                                    </label>
-                                    <div className="form_elements">
-                                        <select name="bangla_reading" id="">
-                                            <option value="Recognizes letters">
-                                                Recognizes letters
-                                            </option>
-                                            <option value="Can read with spelling">
-                                                Can read with spelling
-                                            </option>
-                                            <option value="Can read without spelling">
-                                                Can read without spelling
-                                            </option>
-                                            <option value="Others">
-                                                Others
-                                            </option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Level of Arabic Reading</label>
-                                    <div className="form_elements">
-                                        <select name="arabic_reading" id="">
-                                            <option value="Recognizes letters">
-                                                Recognizes letters
-                                            </option>
-                                            <option value="Reads Qaida">
-                                                Reads Qaida
-                                            </option>
-                                            <option value="Reads Nazira">
-                                                Reads Nazira
-                                            </option>
-                                            <option value="Others">
-                                                Others
-                                            </option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>
-                                        Details of their education so far (Where
-                                        have they studied before? What have they
-                                        studied?)
-                                    </label>
-                                    <div className="form_elements">
-                                        <textarea
-                                            placeholder="Details of education"
-                                            name="education_details"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Image</label>
-                                    <div className="form_elements">
-                                        <ImageUpload name={'image'} />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Parents name</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="text"
-                                            placeholder="Parents name"
-                                            name="parents_name"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Relationship with the student</label>
-                                    <div className="form_elements">
-                                        <select name="relationship" id="">
-                                            <option value="Father">
-                                                Father
-                                            </option>
-                                            <option value="Mother">
-                                                Mother
-                                            </option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>
-                                        Educational Qualification of the
-                                        Parent/Guardian
-                                    </label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="text"
-                                            placeholder="Educational Qualification"
-                                            name="educational_qualification"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>
-                                        Occupation and Workplace Details of the
-                                        Parent/Guardian
-                                    </label>
-                                    <div className="form_elements">
-                                        <textarea
-                                            placeholder="Occupation and Workplace Details"
-                                            name="occupation_and_workplace"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Number of Children</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="number"
-                                            placeholder="Number of Children"
-                                            name="number_of_children"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Contact Number 1 (Optional)</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="number"
-                                            placeholder="contact number"
-                                            name="contact_number_1"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Contact Number 2 (Optional)</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="number"
-                                            placeholder="contact number"
-                                            name="contact_number_2"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Contact Number 3</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="number"
-                                            placeholder="contact number"
-                                            name="contact_number_3"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>
-                                        House and Street (Name/Number)
-                                    </label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="text"
-                                            placeholder="House and Street"
-                                            name="house_and_street"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Village/Neighborhood</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="text"
-                                            placeholder="Village/Neighborhood"
-                                            name="village_neighborhood"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Post Office</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="text"
-                                            placeholder="Post Office"
-                                            name="post_office"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Division</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="text"
-                                            placeholder="Division"
-                                            name="division"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>District</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="text"
-                                            placeholder="District"
-                                            name="district"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Sub-district / Police Station</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="text"
-                                            placeholder="Sub-district / Police Station"
-                                            name="sub_district"
-                                        />
-                                    </div>
-                                </div>
+                        <div className="form-group form-vertical">
+                            <label>
+                                Which department are you applying for?
+                            </label>
+                            <div className="form_elements">
+                                <select
+                                    onChange={(e) =>
+                                        setIsDepartment(e.target.value)
+                                    }
+                                    name="department"
+                                    id=""
+                                >
+                                    <option value="">Select Department</option>
+                                    <option value="Nurani">Nurani</option>
+                                    <option value="Qitab">Qitab</option>
+                                    <option value="Hifz">Hifz</option>
+                                </select>
                             </div>
                         </div>
                         <div className="full_width">
@@ -545,931 +300,470 @@ const Index: React.FC<Props> = (props: Props) => {
                         </div>
                         <div className="full_width">
                             <div className="form_section_heading">
-                                <h4>Information</h4>
+                                <h2 className="">Basic Information</h2>
                             </div>
                             <div className="d-flex">
                                 <div className="form-group form-vertical">
-                                    <label>Present Address</label>
+                                    <label>Name</label>
                                     <div className="form_elements">
                                         <input
                                             type="text"
-                                            placeholder="present address"
-                                            name="present_address"
+                                            placeholder="name"
+                                            name="name"
                                         />
                                     </div>
                                 </div>
                                 <div className="form-group form-vertical">
-                                    <label>Permanent Address</label>
+                                    <label>Father Name</label>
                                     <div className="form_elements">
                                         <input
                                             type="text"
-                                            placeholder="permanent address"
-                                            name="permanent_address"
+                                            placeholder="father name"
+                                            name="father_name"
                                         />
                                     </div>
                                 </div>
                                 <div className="form-group form-vertical">
-                                    <label>Date of birth</label>
+                                    <label>English Birth Date</label>
                                     <div className="form_elements">
                                         <input
                                             type="date"
-                                            defaultValue={date}
-                                            name="date_of_birth"
+                                            placeholder="english birth date"
+                                            name="english_birth_date"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="form-group form-vertical">
+                                    <label>Hizri Birth Date</label>
+                                    <div className="form_elements">
+                                        <input
+                                            type="date"
+                                            placeholder="hizri birth date"
+                                            name="hizri_birth_date"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="form-group form-vertical">
+                                    <label>Age</label>
+                                    <div className="form_elements">
+                                        <input
+                                            type="number"
+                                            placeholder="age"
+                                            name="age"
+                                        />
+                                    </div>
+                                </div>
+                                {(isDepartment === 'Qitab' ||
+                                    isDepartment === 'Hifz') && (
+                                    <div className="form-group form-vertical">
+                                        <label>Bangla reading ability</label>
+                                        <div className="form_elements">
+                                            <input
+                                                type="text"
+                                                placeholder="Bangla reading ability"
+                                                name="bangla_reading_ability"
+                                            />
+                                        </div>
+                                    </div>
+                                )}
+
+                                {isDepartment === 'Nurani' && (
+                                    <div className="form-group form-vertical">
+                                        <label>
+                                            How much of Bangla can be read?
+                                        </label>
+                                        <div className="form_elements">
+                                            <select name="bangla_reading" id="">
+                                                <option value="Recognizes letters">
+                                                    Recognizes letters
+                                                </option>
+                                                <option value="Can read with spelling">
+                                                    Can read with spelling
+                                                </option>
+                                                <option value="Can read without spelling">
+                                                    Can read without spelling
+                                                </option>
+                                                <option value="Others">
+                                                    Others
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                )}
+                                {(isDepartment === 'Qitab' ||
+                                    isDepartment === 'Hifz') && (
+                                    <div className="form-group form-vertical">
+                                        <label>Arabic reading ability?</label>
+                                        <div className="form_elements">
+                                            <select name="arabic_reading" id="">
+                                                <option value="Nazira – Intermediate">
+                                                    Nazira – Intermediate
+                                                </option>
+                                                <option value="Nazira – Fluent">
+                                                    Nazira – Fluent
+                                                </option>
+                                                <option value="Completed Hifz">
+                                                    Completed Hifz
+                                                </option>
+                                                <option value="Hifz running">
+                                                    Hifz running
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {isDepartment === 'Nurani' && (
+                                    <div className="form-group form-vertical">
+                                        <label>Level of Arabic Reading</label>
+                                        <div className="form_elements">
+                                            <select name="arabic_reading" id="">
+                                                <option value="Recognizes letters">
+                                                    Recognizes letters
+                                                </option>
+                                                <option value="Reads Qaida">
+                                                    Reads Qaida
+                                                </option>
+                                                <option value="Reads Nazira">
+                                                    Reads Nazira
+                                                </option>
+                                                <option value="Others">
+                                                    Others
+                                                </option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                )}
+                                {(isDepartment === 'Qitab' ||
+                                    isDepartment === 'Hifz') && (
+                                    <div className="form-group form-vertical">
+                                        <label>
+                                            Have you studied in any other
+                                            department elsewhere?
+                                        </label>
+                                        <div className="form_elements">
+                                            <select
+                                                name="other_department"
+                                                id=""
+                                            >
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                )}
+
+                                {(isDepartment === 'Qitab' ||
+                                    isDepartment === 'Hifz') && (
+                                    <div className="form-group form-vertical">
+                                        <label>
+                                            Is Arabic handwriting fluent?
+                                        </label>
+                                        <div className="form_elements">
+                                            <select
+                                                name="arabic_handwriting"
+                                                id=""
+                                            >
+                                                <option value="Yes">Yes</option>
+                                                <option value="No">No</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                )}
+                                <div className="form-group form-vertical">
+                                    <label>
+                                        Details of their education so far (Where
+                                        have they studied before? What have they
+                                        studied?)
+                                    </label>
+                                    <div className="form_elements">
+                                        <textarea
+                                            placeholder="Details of education"
+                                            name="education_details"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="form-group form-vertical">
+                                    <label>Image</label>
+                                    <div className="form_elements">
+                                        <ImageUpload name={'image'} />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {/* <div className="full_width">
+                            <div className="form_section_heading">
+                                <h2 className="">Admission Information</h2>
+                            </div>
+                            <div className="d-flex">
+                                <div className="form-group form-vertical">
+                                    <label>Roll No</label>
+                                    <div className="form_elements">
+                                        <input
+                                            type="number"
+                                            placeholder="roll no"
+                                            name="role_no"
+                                            value={state.preInfo?.role_no}
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div> */}
+                        <div className="full_width">
+                            <div className="form_section_heading">
+                                <h4>Guardian Information</h4>
+                            </div>
+                            <div className="d-flex">
+                                <div className="form-group form-vertical">
+                                    <label>Parents name</label>
+                                    <div className="form_elements">
+                                        <input
+                                            type="text"
+                                            placeholder="Parents name"
+                                            name="parents_name"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="form-group form-vertical">
+                                    <label>Relationship with the student</label>
+                                    <div className="form_elements">
+                                        <select name="relationship" id="">
+                                            <option value="Father">
+                                                Father
+                                            </option>
+                                            <option value="Mother">
+                                                Mother
+                                            </option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div className="form-group form-vertical">
+                                    <label>
+                                        Educational Qualification of the
+                                        Parent/Guardian
+                                    </label>
+                                    <div className="form_elements">
+                                        <input
+                                            type="text"
+                                            placeholder="Educational Qualification"
+                                            name="educational_qualification"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="form-group form-vertical">
+                                    <label>
+                                        Occupation and Workplace Details of the
+                                        Parent/Guardian
+                                    </label>
+                                    <div className="form_elements">
+                                        <textarea
+                                            placeholder="Occupation and Workplace Details"
+                                            name="occupation_and_workplace"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="form-group form-vertical">
+                                    <label>Number of Children</label>
+                                    <div className="form_elements">
+                                        <input
+                                            type="number"
+                                            placeholder="Number of Children"
+                                            name="number_of_children"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="form-group form-vertical">
+                                    <label>Contact Number 1 (Optional)</label>
+                                    <div className="form_elements">
+                                        <input
+                                            type="number"
+                                            placeholder="contact number"
+                                            name="contact_number_1"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="form-group form-vertical">
+                                    <label>Contact Number 2 (Optional)</label>
+                                    <div className="form_elements">
+                                        <input
+                                            type="number"
+                                            placeholder="contact number"
+                                            name="contact_number_2"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="form-group form-vertical">
+                                    <label>Contact Number 3</label>
+                                    <div className="form_elements">
+                                        <input
+                                            type="number"
+                                            placeholder="contact number"
+                                            name="contact_number_3"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="full_width">
+                            <div className="form_section_heading">
+                                <h2 className="">Permanent Address</h2>
+                            </div>
+                            <div className="d-flex">
+                                <div className="form-group form-vertical">
+                                    <label>
+                                        House and Street (Name/Number)
+                                    </label>
+                                    <div className="form_elements">
+                                        <input
+                                            type="text"
+                                            placeholder="House and Street"
+                                            name="house_and_street"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="form-group form-vertical">
+                                    <label>Village/Neighborhood</label>
+                                    <div className="form_elements">
+                                        <input
+                                            type="text"
+                                            placeholder="Village/Neighborhood"
+                                            name="village_neighborhood"
+                                        />
+                                    </div>
+                                </div>
+                                <div className="form-group form-vertical">
+                                    <label>Post Office</label>
+                                    <div className="form_elements">
+                                        <input
+                                            type="text"
+                                            placeholder="Post Office"
+                                            name="post_office"
                                         />
                                     </div>
                                 </div>
                                 <div className="form-group form-vertical">
                                     <label>Division</label>
                                     <div className="form_elements">
-                                        <select name="division" id="">
-                                            <option value="Barishal">
-                                                Barishal
-                                            </option>
-                                            <option value="Chattogram">
-                                                Chattogram
-                                            </option>
-                                            <option value="Dhaka">Dhaka</option>
-                                            <option value="Khulna">
-                                                Khulna
-                                            </option>
-                                            <option value="Rajshahi">
-                                                Rajshahi
-                                            </option>
-                                            <option value="Rangpur">
-                                                Rangpur
-                                            </option>
-                                            <option value="Mymensingh">
-                                                Mymensingh
-                                            </option>
-                                            <option value="Sylhet">
-                                                Sylhet
-                                            </option>
-                                        </select>
+                                        <input
+                                            type="text"
+                                            placeholder="Division"
+                                            name="division"
+                                        />
                                     </div>
                                 </div>
                                 <div className="form-group form-vertical">
-                                    <label>City</label>
+                                    <label>District</label>
                                     <div className="form_elements">
                                         <input
                                             type="text"
-                                            placeholder="City"
-                                            name="city"
+                                            placeholder="District"
+                                            name="district"
                                         />
                                     </div>
                                 </div>
                                 <div className="form-group form-vertical">
-                                    <label>Post code</label>
+                                    <label>Sub-district / Police Station</label>
                                     <div className="form_elements">
                                         <input
                                             type="text"
-                                            placeholder="post code"
-                                            name="post_code"
+                                            placeholder="Sub-district / Police Station"
+                                            name="sub_district"
                                         />
                                     </div>
                                 </div>
-                                <div className="form-group form-vertical">
-                                    <label>Country</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="text"
-                                            placeholder="country"
-                                            name="country"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Medical condition</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="text"
-                                            placeholder="medical condition"
-                                            name="medical_condition"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Current medication</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="text"
-                                            placeholder="current medication"
-                                            name="current_medications"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Telegram name</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="text"
-                                            placeholder="telegram name"
-                                            name="telegram_name"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Telegram id</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="text"
-                                            placeholder="telegram id"
-                                            name="telegram_id"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Blood group</label>
-                                    <div className="form_elements">
-                                        <select name="blood_group" id="">
-                                            <option value="A+">A+</option>
-                                            <option value="B+">B+</option>
-                                            <option value="A-">A-</option>
-                                            <option value="AB-">AB-</option>
-                                            <option value="AB+">AB+</option>
-                                            <option value="B-">B-</option>
-                                            <option value="O+">O+</option>
-                                            <option value="O-">O-</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Student expire date</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="date"
-                                            defaultValue={date}
-                                            name="student_expire_date"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Height</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="number"
-                                            placeholder="height"
-                                            name="height"
-                                            step={'any'}
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Weight</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="number"
-                                            placeholder="weight"
-                                            name="weight"
-                                            step={'any'}
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>As on date</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="date"
-                                            defaultValue={date}
-                                            name="as_on_date"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Family information</label>
-                                    <div className="form_elements">
-                                        <textarea
-                                            placeholder="family information"
-                                            name="family_information"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Shibling information</label>
-                                    <div className="form_elements">
-                                        <textarea
-                                            placeholder="shibling information"
-                                            name="shibling_information"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Living house type</label>
-                                    <div className="form_elements">
-                                        <input
-                                            type="text"
-                                            placeholder="living house type"
-                                            name="living_house_type"
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Student type</label>
-                                    <div className="form_elements">
-                                        <select name="student_house_type" id="">
-                                            <option value="Residential">
-                                                Residential
-                                            </option>
-                                            <option value="Non-residential">
-                                                Non-residential
-                                            </option>
-                                            <option value="Day-care">
-                                                Day-care
-                                            </option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>Birth certificate</label>
-                                    <div className="form_elements">
-                                        <ImageUpload
-                                            name={'birth_certificate'}
-                                        />
-                                    </div>
-                                </div>
-                                <div className="form-group form-vertical">
-                                    <label>NID</label>
-                                    <ImageUpload name={'national_id'} />
-                                </div>
-                            </div>
-                        </div>
-                        <div className="full_width">
-                            <div className="form_section_heading">
-                                <h4>Document</h4>
-                            </div>
-                            <div className="multi_inputs">
-                                <input
-                                    type="hidden"
-                                    name="total_docement_count"
-                                    value={totalDocument.length}
-                                />
-                                {totalDocument.map((i, index) => {
-                                    return (
-                                        <div
-                                            key={i}
-                                            className="multi_input_group"
-                                        >
-                                            <div>{index + 1}</div>
-                                            <div className="d-flex">
-                                                <div className="form-group form-vertical">
-                                                    <label>
-                                                        Document title
-                                                    </label>
-                                                    <div className="form_elements">
-                                                        <input
-                                                            type="text"
-                                                            placeholder="document title"
-                                                            name={`document_title${index}`}
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="form-group form-vertical">
-                                                    <label>Document file</label>
-                                                    <div className="form_elements">
-                                                        <ImageUpload
-                                                            name={`document_file${index}`}
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="form-group form-vertical">
-                                                    <label>Issue Date</label>
-                                                    <div className="form_elements">
-                                                        <input
-                                                            type="date"
-                                                            defaultValue={date}
-                                                            name={`issue_date${index}`}
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="form-group form-vertical">
-                                                    <label>Expire Date</label>
-                                                    <div className="form_elements">
-                                                        <input
-                                                            type="date"
-                                                            defaultValue={date}
-                                                            name={`expire_date${index}`}
-                                                        />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    );
-                                })}
                             </div>
                         </div>
                         <div className="d-flex">
                             <div className="form-group form-vertical">
-                                <label>Is Parent Exist</label>
-                                <div className="form_elements">
-                                    <select
-                                        name="exist"
-                                        value={isParent}
-                                        onChange={(e) =>
-                                            setIsParent(e.target.value)
-                                        }
-                                        id=""
-                                    >
-                                        <option value="no">No</option>
-                                        <option value="yes">Yes</option>
-                                    </select>
-                                </div>
+                                {/* <label> */}
+                                <input
+                                    type="checkbox"
+                                    onChange={(e) =>
+                                        setIsSame(e.target.checked ? 1 : 0)
+                                    }
+                                    name=""
+                                    id=""
+                                />
+                                Are the Permanent and Temporary Addresses the
+                                same?
+                                {/* </label> */}
                             </div>
-                            {isParent === 'yes' && (
-                                <div className="form-group form-vertical">
-                                    <label>Parent List</label>
-                                    <div className="form_elements">
-                                        <DropDown name="exits"></DropDown>
-                                    </div>
-                                </div>
-                            )}
                         </div>
-                        <div className="full_width">
-                            <div className="form_section_heading">
-                                <h4>Guardians</h4>
-                            </div>
-                            <div className="multi_inputs">
-                                <div className="multi_input_group">
-                                    <div className="d-flex">
-                                        {isParent === 'yes' && (
-                                            <div className="d-flex">
-                                                <div className="form-group form-vertical">
-                                                    <label>Name</label>
-                                                    <div className="form_elements">
-                                                        <input
-                                                            hidden
-                                                            type="number"
-                                                            placeholder="parents name"
-                                                            name={`parent_id`}
-                                                            defaultValue={
-                                                                state.item?.id
-                                                            }
-                                                        />
-                                                        <input
-                                                            readOnly
-                                                            type="text"
-                                                            placeholder="parents name"
-                                                            // name={`parent_name`}
-                                                            defaultValue={
-                                                                state.item?.name
-                                                            }
-                                                        />
-                                                        <div>
-                                                            <img
-                                                                width={100}
-                                                                src={
-                                                                    state.item
-                                                                        .image
-                                                                }
-                                                                alt="Img"
-                                                            />
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                                <div className="form-group form-vertical">
-                                                    <label>Email</label>
-                                                    <div className="form_elements">
-                                                        <input
-                                                            readOnly
-                                                            type="email"
-                                                            placeholder="parent email"
-                                                            // name={`parent_email`}
-                                                            defaultValue={
-                                                                state.item
-                                                                    ?.email
-                                                            }
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="form-group form-vertical">
-                                                    <label>Phone number</label>
-                                                    <div className="form_elements">
-                                                        <input
-                                                            readOnly
-                                                            type="text"
-                                                            placeholder="01XXXXXXXXX or +8801XXXXXXXXX"
-                                                            // name={`parent_phone_number`}
-                                                            defaultValue={
-                                                                state.item
-                                                                    ?.phone_number
-                                                            }
-                                                        />
-                                                        {errors.parents[1] && (
-                                                            <p
-                                                                style={{
-                                                                    color: 'red',
-                                                                }}
-                                                            >
-                                                                {
-                                                                    errors
-                                                                        .parents[1]
-                                                                }
-                                                            </p>
-                                                        )}
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        )}
-                                        {isParent === 'no' && (
-                                            <div className="d-flex">
-                                                <div className="form-group form-vertical">
-                                                    <label>Relation</label>
-                                                    <div className="form_elements">
-                                                        <select
-                                                            name={`relation`}
-                                                            id=""
-                                                        >
-                                                            <option value="father">
-                                                                father
-                                                            </option>
-                                                            <option value="mother">
-                                                                mother
-                                                            </option>
-                                                            <option value="husband">
-                                                                husband
-                                                            </option>
-                                                            <option value="brother">
-                                                                brother
-                                                            </option>
-                                                            <option value="sister">
-                                                                sister
-                                                            </option>
-                                                            <option value="uncle">
-                                                                uncle
-                                                            </option>
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                                <div className="form-group form-vertical">
-                                                    <label>Name</label>
-                                                    <div className="form_elements">
-                                                        <input
-                                                            type="text"
-                                                            placeholder="parents name"
-                                                            name={`parent_name`}
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="form-group form-vertical">
-                                                    <label>Email</label>
-                                                    <div className="form_elements">
-                                                        <input
-                                                            type="email"
-                                                            placeholder="parent email"
-                                                            name={`parent_email`}
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="form-group form-vertical">
-                                                    <label>Phone number</label>
-                                                    <div className="form_elements">
-                                                        <input
-                                                            type="text"
-                                                            placeholder="01XXXXXXXXX or +8801XXXXXXXXX"
-                                                            name={`parent_phone_number`}
-                                                        />
-                                                        {errors.parents[1] && (
-                                                            <p
-                                                                style={{
-                                                                    color: 'red',
-                                                                }}
-                                                            >
-                                                                {
-                                                                    errors
-                                                                        .parents[1]
-                                                                }
-                                                            </p>
-                                                        )}
-                                                    </div>
-                                                </div>
-                                                <div className="form-group form-vertical">
-                                                    <label>Image</label>
-                                                    <div className="form_elements">
-                                                        <ImageUpload
-                                                            name={`parent_image`}
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="form-group form-vertical">
-                                                    <label>Password</label>
-                                                    <div
-                                                        className="form_elements_valid"
-                                                        style={{
-                                                            position:
-                                                                'relative',
-                                                        }}
-                                                    >
-                                                        <input
-                                                            type={
-                                                                showParentPassword
-                                                                    ? 'text'
-                                                                    : 'password'
-                                                            }
-                                                            placeholder="parent password"
-                                                            name={`parent_password`}
-                                                        />
-                                                        <span
-                                                            onClick={() =>
-                                                                setShowParentPassword(
-                                                                    !showParentPassword,
-                                                                )
-                                                            }
-                                                            className="material-symbols-outlined visible_icon"
-                                                            style={{
-                                                                position:
-                                                                    'absolute',
-                                                                top: '10px',
-                                                                right: '10px',
-                                                                cursor: 'pointer',
-                                                                color: '#eeeeee',
-                                                                fontSize:
-                                                                    '24px',
-                                                                userSelect:
-                                                                    'none',
-                                                            }}
-                                                        >
-                                                            {showParentPassword
-                                                                ? 'visibility_off'
-                                                                : 'visibility'}
-                                                        </span>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        )}
+                        {isSame === 0 && (
+                            <div className="full_width">
+                                <div className="form_section_heading">
+                                    <h2 className="">
+                                        Permanent or Temporary Address
+                                    </h2>
+                                </div>
+                                <div className="d-flex">
+                                    <div className="form-group form-vertical">
+                                        <label>
+                                            House and Street (Name/Number)
+                                        </label>
+                                        <div className="form_elements">
+                                            <input
+                                                type="text"
+                                                placeholder="House and Street"
+                                                name="house_and_street"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="form-group form-vertical">
+                                        <label>Village/Neighborhood</label>
+                                        <div className="form_elements">
+                                            <input
+                                                type="text"
+                                                placeholder="Village/Neighborhood"
+                                                name="village_neighborhood"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="form-group form-vertical">
+                                        <label>Post Office</label>
+                                        <div className="form_elements">
+                                            <input
+                                                type="text"
+                                                placeholder="Post Office"
+                                                name="post_office"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="form-group form-vertical">
+                                        <label>Division</label>
+                                        <div className="form_elements">
+                                            <input
+                                                type="text"
+                                                placeholder="Division"
+                                                name="division"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="form-group form-vertical">
+                                        <label>District</label>
+                                        <div className="form_elements">
+                                            <input
+                                                type="text"
+                                                placeholder="District"
+                                                name="district"
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="form-group form-vertical">
+                                        <label>
+                                            Sub-district / Police Station
+                                        </label>
+                                        <div className="form_elements">
+                                            <input
+                                                type="text"
+                                                placeholder="Sub-district / Police Station"
+                                                name="sub_district"
+                                            />
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
-                        <div className="full_width">
-                            <div className="form_section_heading">
-                                <h4>Contact Number</h4>
-                            </div>
-                            <div className="multi_inputs">
-                                {/* <div className="pb-4 px-0">
-                                    <span
-                                        className="btn btn-sm  btn-outline-info"
-                                        onClick={() =>
-                                            setTotalContactNumber([
-                                                ...totalContactNumber,
-                                                1,
-                                            ])
-                                        }
-                                    >
-                                        Add new
-                                    </span>
-                                </div> */}
-                                <input
-                                    type="hidden"
-                                    name="contact_number_count"
-                                    value={totalContactNumber.length}
-                                />
-                                {totalContactNumber.map((i, index) => {
-                                    return (
-                                        <div
-                                            key={i}
-                                            className="multi_input_group"
-                                        >
-                                            <div>{index + 1}</div>
-                                            <div className="d-flex">
-                                                <div className="form-group form-vertical">
-                                                    <label>
-                                                        Contact number
-                                                    </label>
-                                                    <div className="form_elements">
-                                                        <input
-                                                            type="text"
-                                                            placeholder="contact number"
-                                                            name={`contact_number${index}`}
-                                                            id=""
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="form-group form-vertical">
-                                                    <label>Owner</label>
-                                                    <div className="form_elements">
-                                                        <select
-                                                            name={`number_owner${index}`}
-                                                            id=""
-                                                        >
-                                                            <option value="father">
-                                                                father
-                                                            </option>
-                                                            <option value="mother">
-                                                                mother
-                                                            </option>
-                                                            <option value="shibling">
-                                                                shibling
-                                                            </option>
-                                                            <option value="personal">
-                                                                personal
-                                                            </option>
-                                                            <option value="friend">
-                                                                friend
-                                                            </option>
-                                                            <option value="relative">
-                                                                relative
-                                                            </option>
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            {/* {totalContactNumber.length > 1 && (
-                                                <div>
-                                                    <span
-                                                        onClick={() =>
-                                                            remove_from_state(
-                                                                index,
-                                                                totalContactNumber,
-                                                                setTotalContactNumber,
-                                                            )
-                                                        }
-                                                        className="btn btn-danger"
-                                                    >
-                                                        remove
-                                                    </span>
-                                                </div>
-                                            )} */}
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                        <div className="full_width">
-                            <div className="form_section_heading">
-                                <h4>Language</h4>
-                            </div>
-                            <div className="multi_inputs">
-                                {/* <div className="pb-4 px-0">
-                                    <span
-                                        className="btn btn-sm  btn-outline-info"
-                                        onClick={() =>
-                                            setTotalLanguage([
-                                                ...totalLanguage,
-                                                1,
-                                            ])
-                                        }
-                                    >
-                                        Add new
-                                    </span>
-                                </div> */}
-                                <input
-                                    type="hidden"
-                                    name="student_language_count"
-                                    value={totalLanguage.length}
-                                />
-                                {totalLanguage.map((i, index) => {
-                                    return (
-                                        <div
-                                            key={i}
-                                            className="multi_input_group"
-                                        >
-                                            <div>{index + 1}</div>
-                                            <div className="d-flex">
-                                                <div className="form-group form-vertical">
-                                                    <label>
-                                                        Language title
-                                                    </label>
-                                                    <div className="form_elements">
-                                                        <select
-                                                            name={`language_title${index}`}
-                                                            id=""
-                                                        >
-                                                            <option value="arabic">
-                                                                arabic
-                                                            </option>
-                                                            <option value="english">
-                                                                english
-                                                            </option>
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                                <div className="form-group form-vertical">
-                                                    <label>Profeciency</label>
-                                                    <div className="form_elements">
-                                                        <select
-                                                            name={`language_profeciency${index}`}
-                                                            id=""
-                                                        >
-                                                            <option value="fluent">
-                                                                fluent
-                                                            </option>
-                                                            <option value="native">
-                                                                native
-                                                            </option>
-                                                            <option value="mid">
-                                                                mid
-                                                            </option>
-                                                            <option value="low">
-                                                                low
-                                                            </option>
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            {/* {totalLanguage.length > 1 && (
-                                                <div>
-                                                    <span
-                                                        onClick={() =>
-                                                            remove_from_state(
-                                                                index,
-                                                                totalLanguage,
-                                                                setTotalLanguage,
-                                                            )
-                                                        }
-                                                        className="btn btn-danger"
-                                                    >
-                                                        remove
-                                                    </span>
-                                                </div>
-                                            )} */}
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                        <div className="full_width">
-                            <div className="form_section_heading">
-                                <h4>Skill</h4>
-                            </div>
-                            <div className="multi_inputs">
-                                {/* <div className="pb-4 px-0">
-                                    <span
-                                        className="btn btn-sm  btn-outline-info"
-                                        onClick={() =>
-                                            setTotalSkill([...totalSkill, 1])
-                                        }
-                                    >
-                                        Add new
-                                    </span>
-                                </div> */}
-                                <input
-                                    type="hidden"
-                                    name="student_skills_count"
-                                    value={totalSkill.length}
-                                />
-                                {totalSkill.map((i, index) => {
-                                    return (
-                                        <div
-                                            key={i}
-                                            className="multi_input_group"
-                                        >
-                                            <div>{index + 1}</div>
-                                            <div className="d-flex">
-                                                <div className="form-group form-vertical">
-                                                    <label>Skills title</label>
-                                                    <div className="form_elements">
-                                                        <input
-                                                            type="text"
-                                                            placeholder="skills title"
-                                                            name={`skills_title${index}`}
-                                                            id=""
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="form-group form-vertical">
-                                                    <label>Level</label>
-                                                    <div className="form_elements">
-                                                        <select
-                                                            name={`skills_level${index}`}
-                                                            id=""
-                                                        >
-                                                            <option value="high">
-                                                                high
-                                                            </option>
-                                                            <option value="mid">
-                                                                mid
-                                                            </option>
-                                                            <option value="low">
-                                                                low
-                                                            </option>
-                                                        </select>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            {/* {totalSkill.length > 1 && (
-                                                <div>
-                                                    <span
-                                                        onClick={() =>
-                                                            remove_from_state(
-                                                                index,
-                                                                totalSkill,
-                                                                setTotalSkill,
-                                                            )
-                                                        }
-                                                        className="btn btn-danger"
-                                                    >
-                                                        remove
-                                                    </span>
-                                                </div>
-                                            )} */}
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
-                        <div className="full_width">
-                            <div className="form_section_heading">
-                                <h4>Educational Background</h4>
-                            </div>
-                            <div className="multi_inputs">
-                                {/* <div className="pb-4 px-0">
-                                    <span
-                                        className="btn btn-sm  btn-outline-info"
-                                        onClick={() =>
-                                            setTotalEducationalBackground([
-                                                ...totalEducationalBackground,
-                                                1,
-                                            ])
-                                        }
-                                    >
-                                        Add new
-                                    </span>
-                                </div> */}
-
-                                <input
-                                    type="hidden"
-                                    name="educational_background_count"
-                                    value={totalEducationalBackground.length}
-                                />
-                                {totalEducationalBackground.map((i, index) => {
-                                    return (
-                                        <div
-                                            key={i}
-                                            className="multi_input_group"
-                                        >
-                                            <div>{index + 1}</div>
-                                            <div className="d-flex">
-                                                <div className="form-group form-vertical">
-                                                    <label>
-                                                        Previous institute
-                                                    </label>
-                                                    <div className="form_elements">
-                                                        <input
-                                                            type="text"
-                                                            placeholder="previous institute"
-                                                            name={`educational_background_previous_institute_${index}`}
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="form-group form-vertical">
-                                                    <label>
-                                                        Year of leaving
-                                                    </label>
-                                                    <div className="form_elements">
-                                                        <input
-                                                            type="date"
-                                                            defaultValue={date}
-                                                            name={`educational_background_year_of_leaving_${index}`}
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="form-group form-vertical">
-                                                    <label>Result</label>
-                                                    <div className="form_elements">
-                                                        <input
-                                                            type="text"
-                                                            placeholder="result"
-                                                            name={`educational_background_result_${index}`}
-                                                        />
-                                                    </div>
-                                                </div>
-                                                <div className="form-group form-vertical">
-                                                    <label>
-                                                        Transfer certificate
-                                                    </label>
-                                                    <div className="form_elements">
-                                                        {/* <input
-                                                            type="file"
-                                                            accept="image/*"
-                                                            placeholder="transfer cirtificate"
-                                                            name={`educational_background_transfer_cirtificate_${index}`}
-                                                        /> */}
-                                                        <ImageUpload
-                                                            name={`educational_background_transfer_cirtificate_${index}`}
-                                                        />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            {/* {totalEducationalBackground.length >
-                                                1 && (
-                                                <div>
-                                                    <span
-                                                        onClick={() =>
-                                                            remove_from_state(
-                                                                index,
-                                                                totalEducationalBackground,
-                                                                setTotalEducationalBackground,
-                                                            )
-                                                        }
-                                                        className="btn btn-danger"
-                                                    >
-                                                        remove
-                                                    </span>
-                                                </div>
-                                            )} */}
-                                        </div>
-                                    );
-                                })}
-                            </div>
-                        </div>
+                        )}
                     </div>
                     <div className="form-group student_submit form-horizontal">
                         {/* <label></label> */}
